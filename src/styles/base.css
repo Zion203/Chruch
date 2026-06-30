@@ -1,0 +1,138 @@
+/* Reset, base typography, and language-aware overrides.
+   Latin: Cormorant + Newsreader + Hanken. Tamil: Noto Serif/Sans Tamil,
+   sized up a step with extra leading because Tamil reads optically smaller. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  min-height: 100dvh;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: var(--accent-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-wash);
+}
+
+/* headings use the display serif by default */
+h1,
+h2,
+h3 {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.002em;
+}
+
+/* ---- Tamil overrides: applied whenever the active language is Tamil ---- */
+html[data-lang="ta"] body {
+  font-family: var(--ff-tamil-serif);
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.85;
+}
+
+html[data-lang="ta"] h1,
+html[data-lang="ta"] h2,
+html[data-lang="ta"] h3 {
+  font-family: var(--ff-tamil-serif);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Per-element Tamil shaping for mixed-language fragments (e.g. lang chips). */
+:lang(ta) {
+  font-family: var(--ff-tamil-serif);
+}
+
+/* layout helpers */
+.measure {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: 1.125rem;
+}
+
+.app-main {
+  padding-top: var(--sp-4);
+  padding-bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom) + var(--sp-6));
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* honour reduced motion: kill all movement, keep end states */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

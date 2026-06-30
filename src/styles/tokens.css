@@ -1,0 +1,86 @@
+/* Design tokens — single source of truth. Calm, warm and mostly neutral:
+   ink on warm paper, one restrained accent, and a single red kept only for
+   urgent notices. Light is default; dark overrides via html[data-theme="dark"].
+   Font-family vars are injected by next/font in layout.tsx (--font-*). */
+
+:root {
+  /* font stacks */
+  --ff-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --ff-body: var(--font-newsreader), Georgia, serif;
+  --ff-ui: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --ff-tamil-serif: var(--font-noto-serif-tamil), serif;
+  --ff-tamil-sans: var(--font-noto-sans-tamil), sans-serif;
+
+  /* light — warm paper, warm ink */
+  --bg: #f3f1ec;
+  --surface: #ffffff;
+  --surface-alt: #ece9e3;
+  --ink: #25221e;
+  --ink-muted: #6d665d;
+  --hairline: #e3dfd7;
+  --accent: #8a6a2e;        /* muted bronze — links, active, small marks */
+  --accent-strong: #6f5320;
+  --accent-wash: #f1ead9;
+  --alert: #b23a3a;         /* urgent only */
+  --alert-wash: #f6e7e2;
+  --focus-ring: #8a6a2e;
+  --shadow-card: 0 1px 2px rgba(37, 34, 30, 0.05), 0 1px 12px rgba(37, 34, 30, 0.04);
+  --overlay: rgba(20, 18, 15, 0.5);
+
+  /* neutral category marks (icons/eyebrows); only urgent carries colour */
+  --cat-update: #6d665d;
+  --cat-verse: #6d665d;
+  --cat-service: #6d665d;
+  --cat-event: #6d665d;
+  --cat-announcement: #6d665d;
+  --cat-notification: #b23a3a;
+
+  /* spacing scale */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+
+  /* radii */
+  --r-card: 12px;
+  --r-chip: 999px;
+  --r-field: 10px;
+  --r-img: 10px;
+
+  /* layout */
+  --measure: 38rem;
+  --bar-h: 56px;
+  --tabs-h: 60px;
+
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  /* dark — warm candle-lit nave at night, not flat black */
+  --bg: #16140f;
+  --surface: #211e18;
+  --surface-alt: #2a261f;
+  --ink: #ece6da;
+  --ink-muted: #a39a8b;
+  --hairline: #322d25;
+  --accent: #c8a866;
+  --accent-strong: #d9bd83;
+  --accent-wash: #2a2416;
+  --alert: #e2796d;
+  --alert-wash: #2c1a17;
+  --focus-ring: #c8a866;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.3);
+  --overlay: rgba(4, 4, 2, 0.62);
+
+  --cat-update: #a39a8b;
+  --cat-verse: #a39a8b;
+  --cat-service: #a39a8b;
+  --cat-event: #a39a8b;
+  --cat-announcement: #a39a8b;
+  --cat-notification: #e2796d;
+
+  color-scheme: dark;
+}
